@@ -1,0 +1,6 @@
+*.pdf binary
+*.glb binary
+*.blend binary
+*.png binary
+game/index.html -text -diff linguist-generated=true
+pip/Pip.html -text -diff linguist-generated=true
