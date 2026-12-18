@@ -1,13 +1,21 @@
 """Rebuild the art bible on macOS with ReportLab and local system fonts."""
+from argparse import ArgumentParser
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import ImageReader
-from sheets import pages
+from sheets import pages, continuation
+
+parser = ArgumentParser(description=__doc__)
+parser.add_argument('--volume', type=int, choices=(1, 2), default=1)
+volume = parser.parse_args().volume
+first = 1 if volume == 1 else 7
+selected = pages if volume == 1 else continuation
+filename = 'Lantern-Exchange.pdf' if volume == 1 else 'Lantern-Exchange-07-12.pdf'
 folder = Path(__file__).resolve().parent
-pdf = folder.parents[1] / 'output/pdf/Lantern-Exchange.pdf'
+pdf = folder.parents[1] / 'output/pdf' / filename
 pdf.parent.mkdir(parents=True,exist_ok=True)
 for font, fn in [('sans','Arial'),('title','DIN Alternate Bold'),('code','Andale Mono')]:
     fm.registerFont(TTFont(font, '/System/Library/Fonts/Supplemental/'+fn+'.ttf'))
@@ -22,7 +30,7 @@ palette=['#191931','#373052','#4157A2','#9187D1','#C1323E','#FF7551','#FFB548','
 c=Canvas(str(pdf), pagesize=(W,H))
 c.setTitle('The Lantern Exchange | Environment art bible')
 c.setAuthor('Sleep Signal')
-c.setSubject('District B, six visual development sheets')
+c.setSubject(f'District B, visual development, volume {volume}')
 def box(x,y,w,h,fill):
     c.setFillColor(HexColor(fill))
     c.rect(x,H-y-h,w,h,stroke=0,fill=1)
@@ -59,25 +67,26 @@ def start(title):
     emblem(39,35)
     label(99,50,'SLEEP SIGNAL',20,'code',amber)
     label(99,75,'DISTRICT B',16,'code',lavender)
-start('The Lantern Exchange')
-label(352,81,'The Lantern Exchange',68,'title')
-label(1600,55,'ENVIRONMENT ART BIBLE',23,'code',amber,'right')
-label(1600,83,'THREE.JS    /    VISUAL DEVELOPMENT    01',16,'code',lavender,'right')
-image(folder.parent/'art/02-lantern-exchange.png',38,116,1322,744)
-for i,(name,col) in enumerate(zip(['Iron','Shadow','Skyline','Steam','Canvas','Paper','Brass','Light'],palette)):
-    top=116+i*94
-    box(1392,top,71,81,col)
-    label(1484,top+36,name,24,'title')
-    label(1484,top+63,col,16,'code',lavender)
-label(40,914,'ART DIRECTION',17,'code',amber)
-label(40,952,'Keep the distant city cool. Let paper lanterns warm the street. Save the brightest square of light for the memory in the merchant’s hand.',24,'sans',ivory)
-c.showPage()
-for n,(title,order,entries,extra,*pins) in enumerate(pages,1):
+if volume == 1:
+    start('The Lantern Exchange')
+    label(352,81,'The Lantern Exchange',68,'title')
+    label(1600,55,'ENVIRONMENT ART BIBLE',23,'code',amber,'right')
+    label(1600,83,'THREE.JS    /    VISUAL DEVELOPMENT    01',16,'code',lavender,'right')
+    image(folder.parent/'art/02-lantern-exchange.png',38,116,1322,744)
+    for i,(name,col) in enumerate(zip(['Iron','Shadow','Skyline','Steam','Canvas','Paper','Brass','Light'],palette)):
+        top=116+i*94
+        box(1392,top,71,81,col)
+        label(1484,top+36,name,24,'title')
+        label(1484,top+63,col,16,'code',lavender)
+    label(40,914,'ART DIRECTION',17,'code',amber)
+    label(40,952,'Keep the distant city cool. Let paper lanterns warm the street. Save the brightest square of light for the memory in the merchant’s hand.',24,'sans',ivory)
+    c.showPage()
+for n,(title,order,entries,extra,*pins) in enumerate(selected,first):
     start(title)
     label(352,79,title,57,'title')
     label(1600,53,'THE LANTERN EXCHANGE',18,'code',lavender,'right')
-    label(1600,83,f'SHEET  0{n}  /  06',23,'code',amber,'right')
-    ax,ay,aw,ah=image(next((folder/'art').glob(f'0{n}-*.png')),38,118,1176,784)
+    label(1600,83,f'SHEET  {n:02d}  /  {first+len(selected)-1:02d}',23,'code',amber,'right')
+    ax,ay,aw,ah=image(next((folder/'art').glob(f'{n:02d}-*.png')),38,118,1176,784)
     if pins:
         for i,(px,py) in enumerate(pins[0]):
             x,y=ax+px*aw,ay+py*ah

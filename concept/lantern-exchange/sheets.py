@@ -40,3 +40,41 @@ pages.extend([
 ("Exchange tower","Cross the narrow bridge. The ring answers with the same pulse.")
 ],("BLOCKOUT TARGET","Try a 40 m route with a 4 m clear lane. Check the camera at both bridge ends and beside the stalls."),[(.084,.943),(.26,.555),(.606,.563),(.467,.515),(.119,.187),(.893,.145)])
 ])
+
+# Volume two continues the sheet numbers from the environment studies.
+continuation = [
+("The Memory Merchant", "LEFT, THEN RIGHT FROM TOP", [
+("The offer", "The dealer lowers the cube to Pip’s eye level. Let it hover a finger’s width above the palm. Its light catches the underside of the hood."),
+("Travel pack", "Two straps carry a rack of four memories. Keep the rack close to the back so the hem can swing clear when the dealer turns."),
+("The missing memory", "One velvet pocket sits empty. Match its width to the cube in the dealer’s hand. Let Pip discover the connection as the lid opens.")
+], ("LIGHTING TEST", "Dim the stock until the offered cube draws the eye from the far end of the bridge. Keep the dealer’s eyes visible.")),
+("The Noodle Workshop", "LEFT, THEN RIGHT FROM TOP", [
+("Hand mill", "The cook turns the crank. Two fluted rollers draw the dough down and cut it into strands. Let the ends curl as they reach the tray."),
+("Taste test", "Lift a few noodles, pause, then tilt the hat toward Pip. Keep both eyes clear of the steam. The cook offers the first bowl of the night."),
+("Basket and bowl", "Hang the basket by its long handle beside the pots. Repeat the red stripe on each bowl so the stack reads clearly from the street.")
+], ("MOTION TEST", "Drive both rollers from the crank in opposite directions. When Pip recovers a memory, send one puff of steam up the flue.")),
+("The Lantern Keeper", "FLIGHT, HELPER, ROOST", [
+("Paper wings", "Four hinged frames unfold around a glowing belly. Light passes through the paper. Keep the brass ribs dark enough to read against it."),
+("The invitation", "The helper raises a lamp. The moth dips its antennae to the glass, then the two lights pulse together. Give the helper time to look up."),
+("Hidden in the string", "At rest the Keeper hooks onto a cable and folds its wings into a lantern. A slow blink gives it away before the wings open.")
+], ("RIG TEST", "Fold the smaller wings first. Swing the larger pair over them like shutters. Check that the red tips clear the lantern at the base.")),
+]
+
+continuation.extend([
+("The Sleeping City", "NEAR TO FAR", [
+("The overlook", "Frame Pip beside a single lamp. Leave a strip of blue mist behind the red scarf. From here the player can trace the crossing before stepping onto it."),
+("The crossing", "Carry the amber lights around the bend and up to the houses by the giant’s ear. Leave the taller bridges dark so the lower path stays clear."),
+("The sleeper", "Two balconies form the brows. Run pipes from the chin into the street below. Let one window light up beside the ear when Pip sends a signal.")
+], ("SCALE TEST", "Use one apartment window as the smallest unit. Keep the distant tower ring visible on the left as a landmark for the journey home.")),
+("The Brass Door", "LEFT, THEN RIGHT FROM TOP", [
+("Three memories", "Light one square beneath the fanlight for each memory Pip finds. When all three glow, let the arch pulse slowly enough to see from the bridge."),
+("The release", "Turn the central gear. The smaller gears draw the bolts clear of the seam. Pause for a single heavy click before the doors begin to move."),
+("The threshold", "Open both leaves toward the market. Let a wedge of blue light spread across the wet deck. The first lamps on the far bridge come into view.")
+], ("ASSEMBLY TEST", "Keep the fanlight fixed. Set a pivot on each outer jamb. Leave room for both doors to swing past Pip without touching his scarf.")),
+("The First Awakening", "TOP ROW, THEN BOTTOM ROW", [
+("Rain   /   0–3 s", "Hold low on the empty lane. Pip sits against a pipe. A warm reflection trembles in the rain."),
+("Contact   /   3–5 s", "Cut close. The Keeper touches Pip’s antenna. One spark and a soft chime break through the rain."),
+("Reply   /   5–7 s", "Pip’s eyes light up. His head tilts toward the departing moth. The scarf lifts from the deck."),
+("Arrival   /   7–10 s", "Cut to the bridge behind Pip. The dealer holds out a memory. Let the player take the first step.")
+], ("CAMERA HANDOFF", "Match the final shot to the gameplay camera. Keep the rain continuous across the cut and let the market voices drift in.")),
+])

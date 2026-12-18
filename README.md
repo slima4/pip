@@ -14,6 +14,6 @@ Move with **WASD**, hold **Shift** to run, and drag to look around. Press **E** 
 
 - [Game source and controls](game/README.md) includes build and test instructions.
 - [Sleep Signal concept book](output/pdf/Sleep-Signal.pdf) explores the three original worlds and introduces Pip.
-- [Lantern Exchange art bible](output/pdf/Lantern-Exchange.pdf) covers the selected district. Browse the [six production sheets](concept/lantern-exchange/sheets) individually.
+- The Lantern Exchange art bible covers [district design and the modular kit, sheets 01–06](output/pdf/Lantern-Exchange.pdf) and [characters, the Sleeping City and Pip’s opening storyboard, sheets 07–12](output/pdf/Lantern-Exchange-07-12.pdf). Browse all [twelve production sheets](concept/lantern-exchange/sheets) individually.
 - [Pip](pip/README.md) includes the Blender rig, animated GLB and standalone character viewer.
 - [Modular street kit](kit/README.md) includes the Blender file, ten reusable modules and assembled market approach.
